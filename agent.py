@@ -14,6 +14,7 @@ from tools.inspection_tools import inspection_tools
 from tools.cleaning_tools import cleaning_tools
 from tools.encoding_tools import encoded_tools
 from tools.scaling_tools import scaling_tools
+from tools.transformation_tools import transformation_tools
 
 class AgentState(TypedDict):
     messages:Annotated[list[AnyMessage],add_messages]
@@ -24,7 +25,8 @@ tools = [
        *inspection_tools,
        *cleaning_tools,
        *encoded_tools,
-       *scaling_tools
+       *scaling_tools,
+       *transformation_tools
        ]
 
 llm_with_tools = llm.bind_tools(tools)
