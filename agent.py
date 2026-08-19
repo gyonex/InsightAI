@@ -16,6 +16,7 @@ from tools.encoding_tools import encoded_tools
 from tools.scaling_tools import scaling_tools
 from tools.transformation_tools import transformation_tools
 from tools.feature_engineering_tools import feature_engineering_tools
+from tools.visualization_tools import visualization_tools
 
 class AgentState(TypedDict):
     messages:Annotated[list[AnyMessage],add_messages]
@@ -28,7 +29,8 @@ tools = [
        *encoded_tools,
        *scaling_tools,
        *transformation_tools,
-       *feature_engineering_tools
+       *feature_engineering_tools,
+       *visualization_tools
        ]
 
 llm_with_tools = llm.bind_tools(tools)
